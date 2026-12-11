@@ -1,0 +1,53 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r 工具/可运行示例/requirements.txt
+
+      - name: Run unit tests (evidence gate & CLI)
+        run: python -m pytest 工具/可运行示例/tests/unit -v
+
+      - name: Run API smoke tests against local demo server
+        run: |
+          python 工具/可运行示例/demo_server.py &
+          SERVER_PID=$!
+          trap "kill $SERVER_PID 2>/dev/null || true" EXIT
+          for i in $(seq 1 20); do
+            if python 工具/可运行示例/utils/health_check.py http://127.0.0.1:8765/health; then
+              break
+            fi
+            sleep 0.5
+          done
+          python -m pytest 工具/可运行示例/tests/api -v
+
+      - name: Verify end-to-end demo deliverable & report gate
+        run: |
+          python workflow.py summary examples/demo-run --strict --check-files
+          python workflow.py report examples/demo-run --output /tmp/demo-report.docx --check-files
+
+      - name: Smoke test workflow init
+        run: |
+          python workflow.py init /tmp/ci-smoke-project --name "CI Smoke" --test-type "API"
+          test -f /tmp/ci-smoke-project/02-测试用例.csv
+          test -d /tmp/ci-smoke-project/evidence
+
+      - name: Check Markdown relative links
+        run: python 工具/可运行示例/utils/check_links.py

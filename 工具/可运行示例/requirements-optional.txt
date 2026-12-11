@@ -1,0 +1,10 @@
+selenium>=4,<5
+Appium-Python-Client>=4,<6
+locust>=2,<4
+openpyxl>=3.1,<4
+xlrd>=2,<3
+rapidocr-onnxruntime>=1.2,<2
+faker>=25,<40
+Pillow>=10,<12
+
+# python-docx 已在 requirements.txt（基础依赖），此处不再重复。

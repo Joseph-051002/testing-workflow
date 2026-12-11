@@ -1,0 +1,6 @@
+package: <包名>
+app_name: <产品名>
+tabs:
+  - <首页标签>
+blacklist: []
+max_per_page: 8

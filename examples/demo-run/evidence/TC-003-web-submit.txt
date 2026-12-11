@@ -1,0 +1,4 @@
+[Playwright Demo Verification]
+1. Input "测试用户" -> click #submit -> #result textContent == "你好，测试用户"
+2. Clear #name -> click #submit -> #result textContent == "请输入名称"
+Status: PASS

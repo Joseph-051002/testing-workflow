@@ -1,0 +1,44 @@
+# ── 运行时产物：测试项目的工作目录、证据、报告 ────────────────
+# workflow.py summary 读取 <项目目录>/02-测试用例.csv；
+# 测试项目目录默认建在 work/ 下，不要把具体项目数据提交进来
+work/
+/evidence/
+test-results/
+playwright-report/
+trace.zip
+*.har
+
+# ── 凭据：绝不提交 ───────────────────────────────────────────
+.env
+.env.*
+!.env.example
+auth.json
+storage-state.json
+*.pem
+*.key
+
+# ── 运行产物 ────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+node_modules/
+package-lock.json
+
+# ── 截图与二进制产物（文档里用 <证据目录>/ 描述，不入库）────────
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.zip
+*.log
+
+# ── 编辑器 / 系统 ───────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+Thumbs.db
+Desktop.ini
+~$*
+.DS_Store

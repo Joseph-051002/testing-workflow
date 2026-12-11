@@ -1,0 +1,21 @@
+{
+  "product_name": "<产品名>",
+  "version": "<版本>",
+  "report_date": "<日期>",
+  "screenshot_dir": "<证据目录>",
+  "intro": "<已核实的产品简介与测试依据>",
+  "features": [
+    {"title": "<已核实的功能标题>", "paragraphs": ["<功能描述与证据来源>"]}
+  ],
+  "focuses": [
+    {"title": "<测试重点>", "items": ["<风险与用例依据>"]}
+  ],
+  "summaries": [
+    {"title": "<结果摘要>", "content": "<按用例表复算的结果；未执行写未执行>"}
+  ],
+  "key_results": [],
+  "stats": [],
+  "defect_distribution": [],
+  "conclusions": [],
+  "suggestions": []
+}

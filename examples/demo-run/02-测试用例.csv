@@ -1,0 +1,6 @@
+ID,模块,功能点,优先级,前置条件,步骤,预期结果,测试数据,自动化方式,状态,实际结果,证据路径,缺陷ID
+TC-001,服务基础接口,健康检查,P0,demo_server 已启动,请求 GET /health,返回 200 且响应体为 {"status": "ok"},GET http://127.0.0.1:8765/health,pytest,通过,返回 200 且响应体为 {"status": "ok"},evidence/TC-001-health.json,
+TC-002,服务基础接口,数据列表契约,P0,demo_server 已启动,请求 GET /items 并校验 Schema,返回 200 且 items[0] 含整型 id 与字符串 name,GET http://127.0.0.1:8765/items,pytest,通过,返回 200 且通过 JSON Schema 校验,evidence/TC-002-items.json,
+TC-003,Web 演示表单,正常提交与空输入提示,P1,浏览器已打开演示首页,先输入测试用户提交再清空提交,依次展示「你好，测试用户」与「请输入名称」,name=测试用户 / 空,Playwright,通过,两次提交均显示预期文案,evidence/TC-003-web-submit.txt,
+TC-004,服务基础接口,不支持的 POST 请求处理,P2,demo_server 已启动,向 /items 发送 POST JSON 请求,返回 405 Method Not Allowed 或明确 JSON 错误,POST http://127.0.0.1:8765/items,curl,失败,返回 501 Unsupported method 且响应体为 HTML 错误页,evidence/TC-004-post-error.txt,BUG-001
+TC-005,安全与传输,HTTPS 端口访问,P2,测试环境配置 TLS 证书,使用 HTTPS 访问 /health,成功建立 TLS 连接并返回 ok,https://127.0.0.1:8765/health,手工,阻塞,本地演示服务仅监听 HTTP，未配置 TLS 证书（不在本轮联调范围）,,

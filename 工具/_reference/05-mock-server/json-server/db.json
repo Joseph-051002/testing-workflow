@@ -1,0 +1,14 @@
+{
+  "posts": [
+    { "id": 1, "title": "测试文章1", "body": "这是第一篇文章", "userId": 1 },
+    { "id": 2, "title": "测试文章2", "body": "这是第二篇文章", "userId": 2 }
+  ],
+  "comments": [
+    { "id": 1, "body": "好评", "postId": 1 },
+    { "id": 2, "body": "中评", "postId": 1 }
+  ],
+  "users": [
+    { "id": 1, "name": "张三", "email": "zhangsan@test.com" },
+    { "id": 2, "name": "李四", "email": "lisi@test.com" }
+  ]
+}

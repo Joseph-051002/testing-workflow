@@ -1,0 +1,4 @@
+POST http://127.0.0.1:8765/items
+HTTP/1.0 501 Unsupported method ('POST')
+Content-Type: text/html;charset=utf-8
+Body: <title>Error response</title> ... Error code: 501, Message: Unsupported method ('POST')

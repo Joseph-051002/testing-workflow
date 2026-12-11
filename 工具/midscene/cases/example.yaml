@@ -1,0 +1,8 @@
+name: <用例名称>
+app: <包名>
+context: <当前产品的已验证界面说明>
+steps:
+  - launch: <包名>
+    expect: <明确的启动预期>
+  - assert: <屏幕上应出现的稳定标识>
+    expect: <业务预期与依据>

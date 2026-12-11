@@ -1,0 +1,28 @@
+{
+  "info": {
+    "name": "本地演示 API",
+    "description": "只请求本地演示服务；真实项目需替换地址和断言",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {"key": "base_url", "value": "http://127.0.0.1:8765"}
+  ],
+  "item": [
+    {
+      "name": "GET /health",
+      "request": {"method": "GET", "url": "{{base_url}}/health"},
+      "event": [{"listen": "test", "script": {"type": "text/javascript", "exec": [
+        "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+        "pm.test('状态为 ok', () => pm.expect(pm.response.json().status).to.eql('ok'));"
+      ]}}]
+    },
+    {
+      "name": "GET /items",
+      "request": {"method": "GET", "url": "{{base_url}}/items"},
+      "event": [{"listen": "test", "script": {"type": "text/javascript", "exec": [
+        "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+        "pm.test('items 是数组', () => pm.expect(pm.response.json().items).to.be.an('array'));"
+      ]}}]
+    }
+  ]
+}

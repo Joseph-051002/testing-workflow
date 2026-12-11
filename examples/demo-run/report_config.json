@@ -1,0 +1,37 @@
+{
+  "product_name": "本地演示服务（Demo Server）",
+  "version": "v1.0.0-demo",
+  "report_date": "2026-12-11",
+  "scope": "服务基础接口（/health、/items、异常请求）与 Web 演示表单交互",
+  "environment": "Windows 11 / Ubuntu CI + Python 3.11+ + demo_server.py (127.0.0.1:8765)",
+  "features": [
+    {
+      "title": "服务健康检查与列表契约接口",
+      "description": "GET /health 返回 ok；GET /items 返回符合 JSON Schema 的 items 数组，适合作为 API 与契约自动化冒烟样例。"
+    },
+    {
+      "title": "Web 演示表单页面",
+      "description": "根路径提供极简交互表单，支持非空问候输出与空输入提示，可用于验证 Playwright / Selenium 基础断言。"
+    }
+  ],
+  "focuses": [
+    "核心 API 响应状态码与 JSON Schema 契约一致性",
+    "表单正常提交与边界空输入提示",
+    "未支持 HTTP 方法的错误格式规范性"
+  ],
+  "defects": [
+    {
+      "id": "BUG-001",
+      "level": "L3",
+      "title": "POST /items 返回 501 HTML 默认页而非 JSON 405",
+      "status": "新建"
+    }
+  ],
+  "conclusions": [
+    "本样例共计划 5 条用例：已执行 4 条（通过 3 条、失败 1 条），阻塞 1 条，执行通过率 75.0%（由 02-测试用例.csv 复算）。",
+    "核心接口与 Web 表单主流程可用；发现 1 个 L3 接口错误格式问题（BUG-001），TLS 用例因本地演示服务未启用 HTTPS 标记为阻塞。"
+  ],
+  "suggestions": [
+    "如需将 demo_server 用于异常方法测试，可在 Handler 中补充 do_POST 返回结构化 405 JSON。"
+  ]
+}
