@@ -11,11 +11,14 @@
 | 测试数据 | `python utils/test_data.py [--seed 1]` |
 | 测试图片 | `python utils/image_factory.py <输出目录> [--sizes 1x1,100x100,1920x1080]` |
 | Markdown 转 Word | `python utils/md_to_docx.py <输入.md> <输出.docx>` |
-| 结构化测试报告 | `python utils/report_docx.py --config <项目>/report_config.json --cases <项目>/02-测试用例.csv --output <项目>/报告.docx` |
+| 结构化 Word 报告 | `python utils/report_docx.py --config <项目>/report_config.json --cases <项目>/02-测试用例.csv --output <项目>/报告.docx` |
+| 交互式 HTML 报告 | `python utils/report_html.py --config <项目>/report_config.json --cases <项目>/02-测试用例.csv --output <项目>/报告.html` |
+| 状态机导航 | `python ../../workflow.py next <项目目录>` |
+| Markdown 断链检查 | `python utils/check_links.py` |
 | 目录版本对比 | `python utils/diff_tree.py <旧目录> <新目录>` |
 | APK 结构线索 | `python utils/apk_inspect.py <已授权的安装包.apk> [--output 线索.json]` |
 
-`report_docx.py` 与 `workflow.py report` 共用同一套证据闸：通过和失败须填写预期结果、实际结果及证据路径，阻塞和跳过须填写预期结果和实际原因；加上 `--check-files` 后还会校验证据文件在本地真实存在。按状态应填的字段有缺口或文件缺失时，默认以退出码 3 拒绝生成报告。统计口径（通过率、五态分布、证据缺口）只在 `evidence.py` 定义一处，`workflow.py summary` 与报告生成器都从它取值，不要另算。
+`report_docx.py`、`report_html.py` 与 `workflow.py report` 共用同一套证据闸：通过和失败须填写预期结果、实际结果及证据路径，阻塞和跳过须填写预期结果和实际原因；加上 `--check-files` 后还会校验证据文件在本地真实存在。按状态应填的字段有缺口或文件缺失时，默认以退出码 3 拒绝生成报告。统计口径（通过率、五态分布、证据缺口）只在 `evidence.py` 定义一处，`workflow.py` 与双格式报告生成器都从它取值，不要另算。状态机流转规则定义在 `state.py`。
 
 Word 读写需要基础依赖中的 `python-docx`。Excel、OCR 和图片生成使用 `requirements-optional.txt` 中的对应依赖。OCR 结果是辅助线索，关键文字需回看原图。图片生成的尺寸只作为素材，不代表产品的验收边界。
 APK 脚本只读 ZIP 结构和小型清单文件，不提取接口域名、源代码或密钥；输出只是静态候选。

@@ -1,0 +1,22 @@
+{
+  "schema_version": 2,
+  "checkpoints": {
+    "start": {
+      "passed": true,
+      "at": "2026-12-11T14:10:00",
+      "note": "Demo Server 范围与 5 条用例确认通过"
+    },
+    "execute": {
+      "passed": true,
+      "at": "2026-12-11T14:35:00",
+      "note": "完成 4 条执行（3 通过 1 失败）、1 条 TLS 阻塞，已记录 BUG-001"
+    },
+    "close": {
+      "passed": true,
+      "at": "2026-12-11T14:50:00",
+      "note": "双格式报告生成并核对无误"
+    }
+  },
+  "closed": true,
+  "closed_at": "2026-12-11T14:55:00"
+}

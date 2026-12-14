@@ -10,9 +10,9 @@
 
 保留文档中的历史示例数据、设备表现和命令仅用于说明方法，不代表当前设备、模型、服务或产品已经可用。遇到“本机已安装”“直接用现有配置”“已验证”等历史陈述，先检测当前环境、读取当前项目配置，再决定是否执行。`<...>` 为占位符，必须由当前项目提供，不能直接作为实参。
 
-完整测试保留原章程的 10 步和 CP-Start、CP-Execute、CP-Close 三个阶段检查点；其他步骤按当前授权连续推进并汇报。局部任务只执行对应范围。任何“通过”需要预期、实际和证据；没有执行的项目标记未执行或阻塞。
+完整测试遵循主章程的 **4 个阶段（Plan → Execute → Report → Close）** 和 **CP-Start、CP-Execute、CP-Close** 三个检查点；检查点之间按当前授权连续推进并汇报。遇到不确定的进度或换新对话时，先运行 `python workflow.py next <项目目录>` 读取外置状态机指令。局部任务只执行对应范围。任何“通过”需要预期、实际和证据；没有执行的项目标记未执行或阻塞。
 
-新建项目可用 `python workflow.py init <项目目录>` 一键生成模板骨架。用例统计一律用 `python workflow.py summary <项目目录> --strict --check-files` 复算，不要手写数字或用配置里的统计字段。该命令会同时报出字段缺口与证据文件缺失；出报告前必须确认它已运行且缺口为零，然后用 `python workflow.py report <项目目录> --check-files`（或直接调用 `工具/可运行示例/utils/report_docx.py`）生成报告，否则报告生成器会以退出码 3 拒绝生成。统计口径只在 `工具/可运行示例/utils/evidence.py` 定义一处，不得在别处另算。
+新建项目可用 `python workflow.py init <项目目录>` 一键生成模板骨架与 `state.json`。日常防失忆导航用 `python workflow.py next <项目目录>`；获用户确认后用 `python workflow.py checkpoint <项目目录> --pass {start|execute|close|closed}` 推进状态。用例统计一律用 `python workflow.py summary <项目目录> --strict --check-files` 复算，不要手写数字或用配置里的统计字段。出报告前必须确认缺口为零，然后用 `python workflow.py report <项目目录> --format both --check-files` 生成 `.docx` 与 `.html` 报告，否则报告生成器会以退出码 3 拒绝生成。统计口径只在 `工具/可运行示例/utils/evidence.py` 定义一处，不得在别处另算。
 
 不得从此包以外的原工作区继承产品资料、账号、密钥、设备 ID 或历史结论。复制或分享当前项目证据前再做一次脱敏检查。
 

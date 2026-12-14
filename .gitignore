@@ -26,11 +26,13 @@ venv/
 node_modules/
 package-lock.json
 
-# ── 截图与二进制产物（文档里用 <证据目录>/ 描述，不入库）────────
+# ── 截图与二进制产物（文档里用 <证据目录>/ 描述，不入库；保留 assets/ 门面图）──
 *.png
 *.jpg
 *.jpeg
 *.webp
+!assets/*.png
+!assets/*.jpg
 *.zip
 *.log
 

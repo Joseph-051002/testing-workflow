@@ -22,7 +22,7 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r 工具/可运行示例/requirements.txt
 
-      - name: Run unit tests (evidence gate & CLI)
+      - name: Run unit tests (state machine, evidence gate, HTML/Word & CLI)
         run: python -m pytest 工具/可运行示例/tests/unit -v
 
       - name: Run API smoke tests against local demo server
@@ -38,16 +38,21 @@ jobs:
           done
           python -m pytest 工具/可运行示例/tests/api -v
 
-      - name: Verify end-to-end demo deliverable & report gate
+      - name: Verify end-to-end demo deliverable, state & dual-format reports
         run: |
+          python workflow.py next examples/demo-run
           python workflow.py summary examples/demo-run --strict --check-files
-          python workflow.py report examples/demo-run --output /tmp/demo-report.docx --check-files
+          python workflow.py report examples/demo-run --format both --output /tmp/demo-report --check-files
+          test -f /tmp/demo-report.docx
+          test -f /tmp/demo-report.html
 
-      - name: Smoke test workflow init
+      - name: Smoke test workflow init & state machine progression
         run: |
           python workflow.py init /tmp/ci-smoke-project --name "CI Smoke" --test-type "API"
           test -f /tmp/ci-smoke-project/02-测试用例.csv
+          test -f /tmp/ci-smoke-project/state.json
           test -d /tmp/ci-smoke-project/evidence
+          python workflow.py next /tmp/ci-smoke-project
 
       - name: Check Markdown relative links
         run: python 工具/可运行示例/utils/check_links.py

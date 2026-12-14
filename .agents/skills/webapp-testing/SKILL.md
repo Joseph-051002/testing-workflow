@@ -5,7 +5,7 @@ description: Web 应用全流程测试 — 按测试章程对 Web 应用执行�
 
 # 🧪 Web 应用全流程测试
 
-对 Web 应用执行端到端测试，覆盖功能、兼容性、性能和安全性。**必须遵循测试工作章程 10 步流程**。
+对 Web 应用执行端到端测试，覆盖功能、兼容性、性能和安全性。**必须遵循测试工作章程的 4 阶段 + 3 检查点流程，并用 `workflow.py next` 跟踪状态**。
 
 ## 触发条件
 
@@ -72,8 +72,8 @@ npx playwright test --ui
 按主章程在 CP-Execute 确认结果，从仓库根目录执行：
 
 ```bash
-python workflow.py summary "<项目目录>" --strict
-python "工具/可运行示例/utils/report_docx.py" --config "<项目目录>/report_config.json" --cases "<项目目录>/02-测试用例.csv" --output "<项目目录>/功能特点与测试重点报告.docx"
+python workflow.py summary "<项目目录>" --strict --check-files
+python workflow.py report "<项目目录>" --format both --check-files
 ```
 
 提交报告后在 CP-Close 等待确认，再按主章程执行回归和归档。
